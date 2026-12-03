@@ -1,7 +1,7 @@
 #include <gtk/gtk.h>
 #include "db.h"
 
-// --- Definição do GObject para representar cada linha ---
+// --- GObject defiition to represent each line ---
 #define INTERVENER_TYPE_ITEM (intervener_item_get_type())
 G_DECLARE_FINAL_TYPE(IntervenerItem, intervener_item, INTERVENER, ITEM, GObject)
 
@@ -32,10 +32,10 @@ static IntervenerItem *intervener_item_new(int id, const char *name) {
     return item;
 }
 
-// --- Callbacks para construir e preencher as células da tabela ---
+// --- Callbacks for build and fill table cells ---
 static void setup_label_cb(GtkSignalListItemFactory *factory, GtkListItem *list_item) {
     GtkWidget *label = gtk_label_new(NULL);
-    gtk_label_set_xalign(GTK_LABEL(label), 0.0); // Alinhar à esquerda
+    gtk_label_set_xalign(GTK_LABEL(label), 0.0); // Align left 
     gtk_list_item_set_child(list_item, label);
 }
 
@@ -53,16 +53,16 @@ static void bind_name_cb(GtkSignalListItemFactory *factory, GtkListItem *list_it
     gtk_label_set_text(GTK_LABEL(label), item->name);
 }
 
-// --- Construção da Janela Principal ---
+// --- Main window build ---
 static void activate(GtkApplication *app, gpointer user_data) {
     GtkWidget *window = gtk_application_window_new(app);
     gtk_window_set_title(GTK_WINDOW(window), "Lista de Intervenientes (ECPG + GTK4)");
     gtk_window_set_default_size(GTK_WINDOW(window), 450, 350);
 
-    // 1. Criar o modelo de dados (GListStore) e preenchê-lo via ECPG
+    // 1. Create data model (GListStore) and load it using ECPG
     GListStore *store = g_list_store_new(INTERVENER_TYPE_ITEM);
     IntervenerRecord *registos = NULL;
-    int total = carregar_interveners(&registos);
+    int total = load_interveners(&registos);
 
     if (total > 0 && registos != NULL) {
         for (int i = 0; i < total; i++) {
@@ -73,11 +73,11 @@ static void activate(GtkApplication *app, gpointer user_data) {
         free(registos);
     }
 
-    // 2. Criar o modelo de seleção e a GtkColumnView
+    // 2. Create selection model and GtkColumView
     GtkSingleSelection *selection = gtk_single_selection_new(G_LIST_MODEL(store));
     GtkWidget *column_view = gtk_column_view_new(GTK_SELECTION_MODEL(selection));
 
-    // 3. Configurar Coluna 1: ID
+    // 3. Configure column 1: ID
     GtkListItemFactory *factory_id = gtk_signal_list_item_factory_new();
     g_signal_connect(factory_id, "setup", G_CALLBACK(setup_label_cb), NULL);
     g_signal_connect(factory_id, "bind", G_CALLBACK(bind_id_cb), NULL);
@@ -85,7 +85,7 @@ static void activate(GtkApplication *app, gpointer user_data) {
     gtk_column_view_column_set_fixed_width(col_id, 80);
     gtk_column_view_append_column(GTK_COLUMN_VIEW(column_view), col_id);
 
-    // 4. Configurar Coluna 2: Intervener Name
+    // 4. Configure column 2: Intervener Name
     GtkListItemFactory *factory_name = gtk_signal_list_item_factory_new();
     g_signal_connect(factory_name, "setup", G_CALLBACK(setup_label_cb), NULL);
     g_signal_connect(factory_name, "bind", G_CALLBACK(bind_name_cb), NULL);
@@ -93,7 +93,7 @@ static void activate(GtkApplication *app, gpointer user_data) {
     gtk_column_view_column_set_expand(col_name, TRUE);
     gtk_column_view_append_column(GTK_COLUMN_VIEW(column_view), col_name);
 
-    // 5. Colocar numa janela com scroll
+    // 5. Put it in a scroll window
     GtkWidget *scrolled = gtk_scrolled_window_new();
     gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scrolled), column_view);
     gtk_window_set_child(GTK_WINDOW(window), scrolled);

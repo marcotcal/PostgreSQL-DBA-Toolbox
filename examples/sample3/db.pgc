@@ -5,7 +5,7 @@
 
 EXEC SQL INCLUDE sqlca;
 
-int carregar_interveners(IntervenerRecord **list_out) {
+int load_interveners(IntervenerRecord **list_out) {
     EXEC SQL BEGIN DECLARE SECTION;
         int db_id;
         char db_name[101];
@@ -14,14 +14,14 @@ int carregar_interveners(IntervenerRecord **list_out) {
         const char *pass = "mypasswd";
     EXEC SQL END DECLARE SECTION;
 
-    // Ligar à base de dados
+    // Connect to database 
     EXEC SQL CONNECT TO :conn_str USER :user USING :pass;
     if (sqlca.sqlcode < 0) {
         fprintf(stderr, "Connection error: %s\n", sqlca.sqlerrm.sqlerrmc);
         return -1;
     }
 
-    // Declarar cursor para ler os registos
+    // Declare cursor to read records 
     EXEC SQL DECLARE cur_interveners CURSOR FOR
         SELECT id, intervener_name FROM interveners ORDER BY id ASC;
 
@@ -34,7 +34,7 @@ int carregar_interveners(IntervenerRecord **list_out) {
     while (1) {
         EXEC SQL FETCH NEXT FROM cur_interveners INTO :db_id, :db_name;
         
-        // Fim dos registos (SQLCODE 100) ou erro
+        // End of records (SQLCODE 100) or error
         if (sqlca.sqlcode != 0) {
             break;
         }

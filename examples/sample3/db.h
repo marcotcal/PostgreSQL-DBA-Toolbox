@@ -6,7 +6,7 @@ typedef struct {
     char intervener_name[101];
 } IntervenerRecord;
 
-int carregar_interveners(IntervenerRecord **lista_out);
+int load_interveners(IntervenerRecord **lista_out);
 
 #endif
 
