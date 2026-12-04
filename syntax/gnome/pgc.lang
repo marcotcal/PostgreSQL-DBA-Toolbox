@@ -26,6 +26,7 @@
       <keyword>EXEC</keyword>
       <keyword>SQL</keyword>
       <keyword>CONNECT</keyword>
+      <keyword>DISCONNECT</keyword>
       <keyword>SELECT</keyword>
       <keyword>UPDATE</keyword>
       <keyword>DELETE</keyword>

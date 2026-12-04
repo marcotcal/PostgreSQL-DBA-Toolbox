@@ -5,7 +5,7 @@
 
 EXEC SQL INCLUDE sqlca;
 
-int load_interveners(IntervenerRecord **list_out) {
+int load_employees(EmployeeRecord **list_out) {
     EXEC SQL BEGIN DECLARE SECTION;
         int db_id;
         char db_name[101];
@@ -22,17 +22,17 @@ int load_interveners(IntervenerRecord **list_out) {
     }
 
     // Declare cursor to read records 
-    EXEC SQL DECLARE cur_interveners CURSOR FOR
-        SELECT id, intervener_name FROM interveners ORDER BY id ASC;
+    EXEC SQL DECLARE cur_employees CURSOR FOR
+        SELECT id, employee_name FROM interveners.employee ORDER BY id ASC;
 
-    EXEC SQL OPEN cur_interveners;
+    EXEC SQL OPEN cur_employees;
 
     int count = 0;
     int capacity = 10;
-    IntervenerRecord *list = malloc(sizeof(IntervenerRecord) * capacity);
+    EmployeeRecord *list = malloc(sizeof(EmployeeRecord) * capacity);
 
     while (1) {
-        EXEC SQL FETCH NEXT FROM cur_interveners INTO :db_id, :db_name;
+        EXEC SQL FETCH NEXT FROM cur_employees INTO :db_id, :db_name;
         
         // End of records (SQLCODE 100) or error
         if (sqlca.sqlcode != 0) {
@@ -41,16 +41,16 @@ int load_interveners(IntervenerRecord **list_out) {
 
         if (count >= capacity) {
             capacity *= 2;
-            list = realloc(list, sizeof(IntervenerRecord) * capacity);
+            list = realloc(list, sizeof(EmployeeRecord) * capacity);
         }
 
         list[count].id = db_id;
-        strncpy(list[count].intervener_name, db_name, 100);
+        strncpy(list[count].employee_name, db_name, 100);
         list[count].intervener_name[100] = '\0';
         count++;
     }
 
-    EXEC SQL CLOSE cur_interveners;
+    EXEC SQL CLOSE cur_employees;
     EXEC SQL DISCONNECT;
 
     *list_out = list;

@@ -26,12 +26,12 @@ int main() {
 
     // 3. Execute SELECT over table interveners.employees
     const char *query = "SELECT "
-	                "  id, intervener_name "
+	                "  id, employee_name "
                         "FROM interveners.employee";
     PGresult *res = PQexec(conn, query);
 
     if (PQresultStatus(res) != PGRES_TUPLES_OK) {
-        fprintf(stderr, "Falha na query: %s\n", 
+        fprintf(stderr, "Query failed: %s\n", 
 			PQerrorMessage(conn));
         PQclear(res);
         PQfinish(conn);

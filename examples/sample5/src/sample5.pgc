@@ -34,8 +34,8 @@ int main() {
         DECLARE emp_cursor CURSOR FOR
         SELECT 
             id, 
-            intervener_name
-        FROM interveners.employee;
+            employee_name
+        FROM employees.employee;
 
     // 3. Open cursor
     EXEC SQL 

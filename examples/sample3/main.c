@@ -2,31 +2,31 @@
 #include "db.h"
 
 // --- GObject defiition to represent each line ---
-#define INTERVENER_TYPE_ITEM (intervener_item_get_type())
-G_DECLARE_FINAL_TYPE(IntervenerItem, intervener_item, INTERVENER, ITEM, GObject)
+#define INTERVENER_TYPE_ITEM (employee_item_get_type())
+G_DECLARE_FINAL_TYPE(EmployeeItem, employee_item, INTERVENER, ITEM, GObject)
 
-struct _IntervenerItem {
+struct _EmployeeItem {
     GObject parent_instance;
     int id;
     char *name;
 };
 
-G_DEFINE_TYPE(IntervenerItem, intervener_item, G_TYPE_OBJECT)
+G_DEFINE_TYPE(EmployeeItem, employee_item, G_TYPE_OBJECT)
 
-static void intervener_item_finalize(GObject *object) {
-    IntervenerItem *self = INTERVENER_ITEM(object);
+static void employee_item_finalize(GObject *object) {
+    EmployeeItem *self = INTERVENER_ITEM(object);
     g_free(self->name);
-    G_OBJECT_CLASS(intervener_item_parent_class)->finalize(object);
+    G_OBJECT_CLASS(employee_item_parent_class)->finalize(object);
 }
 
-static void intervener_item_class_init(IntervenerItemClass *klass) {
-    G_OBJECT_CLASS(klass)->finalize = intervener_item_finalize;
+static void employee_item_class_init(EmployeeItemClass *klass) {
+    G_OBJECT_CLASS(klass)->finalize = employee_item_finalize;
 }
 
-static void intervener_item_init(IntervenerItem *self) {}
+static void employee_item_init(EmployeeItem *self) {}
 
-static IntervenerItem *intervener_item_new(int id, const char *name) {
-    IntervenerItem *item = g_object_new(INTERVENER_TYPE_ITEM, NULL);
+static EmployeeItem *employee_item_new(int id, const char *name) {
+    EmployeeItem *item = g_object_new(INTERVENER_TYPE_ITEM, NULL);
     item->id = id;
     item->name = g_strdup(name);
     return item;
@@ -41,7 +41,7 @@ static void setup_label_cb(GtkSignalListItemFactory *factory, GtkListItem *list_
 
 static void bind_id_cb(GtkSignalListItemFactory *factory, GtkListItem *list_item) {
     GtkWidget *label = gtk_list_item_get_child(list_item);
-    IntervenerItem *item = gtk_list_item_get_item(list_item);
+    EmployeeItem *item = gtk_list_item_get_item(list_item);
     char buf[32];
     snprintf(buf, sizeof(buf), "%d", item->id);
     gtk_label_set_text(GTK_LABEL(label), buf);
@@ -49,24 +49,24 @@ static void bind_id_cb(GtkSignalListItemFactory *factory, GtkListItem *list_item
 
 static void bind_name_cb(GtkSignalListItemFactory *factory, GtkListItem *list_item) {
     GtkWidget *label = gtk_list_item_get_child(list_item);
-    IntervenerItem *item = gtk_list_item_get_item(list_item);
+    EmployeeItem *item = gtk_list_item_get_item(list_item);
     gtk_label_set_text(GTK_LABEL(label), item->name);
 }
 
 // --- Main window build ---
 static void activate(GtkApplication *app, gpointer user_data) {
     GtkWidget *window = gtk_application_window_new(app);
-    gtk_window_set_title(GTK_WINDOW(window), "Lista de Intervenientes (ECPG + GTK4)");
+    gtk_window_set_title(GTK_WINDOW(window), "Employee list (ECPG + GTK4)");
     gtk_window_set_default_size(GTK_WINDOW(window), 450, 350);
 
     // 1. Create data model (GListStore) and load it using ECPG
     GListStore *store = g_list_store_new(INTERVENER_TYPE_ITEM);
-    IntervenerRecord *registos = NULL;
-    int total = load_interveners(&registos);
+    EmployeeRecord *registos = NULL;
+    int total = load_employees(&registos);
 
     if (total > 0 && registos != NULL) {
         for (int i = 0; i < total; i++) {
-            IntervenerItem *item = intervener_item_new(registos[i].id, registos[i].intervener_name);
+            EmployeeItem *item = employee_item_new(registos[i].id, registos[i].employee_name);
             g_list_store_append(store, item);
             g_object_unref(item);
         }
@@ -85,11 +85,11 @@ static void activate(GtkApplication *app, gpointer user_data) {
     gtk_column_view_column_set_fixed_width(col_id, 80);
     gtk_column_view_append_column(GTK_COLUMN_VIEW(column_view), col_id);
 
-    // 4. Configure column 2: Intervener Name
+    // 4. Configure column 2: Employee Name
     GtkListItemFactory *factory_name = gtk_signal_list_item_factory_new();
     g_signal_connect(factory_name, "setup", G_CALLBACK(setup_label_cb), NULL);
     g_signal_connect(factory_name, "bind", G_CALLBACK(bind_name_cb), NULL);
-    GtkColumnViewColumn *col_name = gtk_column_view_column_new("Nome do Interveniente", factory_name);
+    GtkColumnViewColumn *col_name = gtk_column_view_column_new("Employee Name", factory_name);
     gtk_column_view_column_set_expand(col_name, TRUE);
     gtk_column_view_append_column(GTK_COLUMN_VIEW(column_view), col_name);
 
@@ -102,7 +102,7 @@ static void activate(GtkApplication *app, gpointer user_data) {
 }
 
 int main(int argc, char **argv) {
-    GtkApplication *app = gtk_application_new("pt.exemplo.ecpg.gtk4", G_APPLICATION_DEFAULT_FLAGS);
+    GtkApplication *app = gtk_application_new("eu.pgdbatools.ecpg.gtk4", G_APPLICATION_DEFAULT_FLAGS);
     g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
     int status = g_application_run(G_APPLICATION(app), argc, argv);
     g_object_unref(app);

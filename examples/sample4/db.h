@@ -3,10 +3,10 @@
 
 typedef struct {
     int id;
-    char intervener_name[101];
-} IntervenerRecord;
+    char employee_name[101];
+} EmployeeRecord;
 
-int load_interveners(IntervenerRecord **lista_out);
+int load_employees(EmployeeRecord **lista_out);
 
 #endif
 

@@ -4,13 +4,15 @@ CREATE DATABASE book;
 
 CREATE SCHEMA interveners;
 
-CREATE TABLE interveners.intervener (
+CREATE TABLE interveners.employee (
     id SERIAL PRIMARY KEY,
-    intervener_name VARCHAR(100) NOT NULL
+    employee_name VARCHAR(100) NOT NULL
 );
 
-INSERT INTO interveners.intervener (intervener_name) VALUES 
+INSERT INTO interveners.employee (employee_name) VALUES 
 ('Sarah Jenkins'), 
 ('David Miller'), 
 ('Emily Carter');
+
+CREATE USER myuser PASSWORD 'mypaswd';
 

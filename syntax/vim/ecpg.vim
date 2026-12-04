@@ -5,6 +5,7 @@ unlet b:current_syntax
 " ECPG keywords
 syn match   ecpgKey "\<EXEC\>\s\+\<SQL\>"
 syn keyword ecpgKey CONNECT
+syn keyword ecpgKey DISCONNECT
 syn keyword ecpgKey SELECT
 syn keyword ecpgKey UPDATE
 syn keyword ecpgKey DELETE
