@@ -56,6 +56,10 @@
       <keyword>PRECISION</keyword>
       <keyword>RETURNED_LENGTH</keyword>
       <keyword>RETURNED_OCTET_LENGTH</keyword>
+      <keyword>GRANT</keyword>
+      <keyword>REVOLKE</keyword>
+      <keyword>USAGE</keyword>
+      <keyword>ALL</keyword>
       <keyword>DATA</keyword>
       <keyword>VALUE</keyword>
       <keyword>SCALE</keyword>

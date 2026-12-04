@@ -26,3 +26,6 @@ INSERT INTO interveners.employee (employee_name) VALUES
 
 CREATE USER myuser PASSWORD 'mypasswd';
 
+GRANT USAGE ON SCHEMA interveners TO myuser;
+
+GRANT SELECT,INSERT,UPDATE ON TABLE interveners.employee TO myuser;

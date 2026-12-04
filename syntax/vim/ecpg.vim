@@ -56,6 +56,10 @@ syn keyword ecpgKey SQLERROR
 syn keyword ecpgKey GOTO GO TO
 syn keyword ecpgKey FOUND
 syn keyword ecpgKey USING
+syn keyword ecpgKey GRANT
+syn keyword ecpgKey REVOLKE
+syn keyword ecpgKey USAGE
+syn keyword ecpgKey ALL
 
 " ECPG operators
 syn keyword ecpgOp IN AND OR
