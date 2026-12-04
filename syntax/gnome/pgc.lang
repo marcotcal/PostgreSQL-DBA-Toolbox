@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ECPG (PostgreSQL Embedded C) Language Definition for GtkSourceView
+ Inherits and extends the standard C syntax definition.
+-->
+<language id="pgc" name="ECPG" version="2.0" _section="Source">
+  <metadata>
+    <property name="mimetypes">text/x-csrc</property>
+    <property name="globs">*.pgc;*.pgh</property>
+    <property name="line-comment-start">//</property>
+    <property name="block-comment-start">/*</property>
+    <property name="block-comment-end">*/</property>
+  </metadata>
+
+  <styles>
+    <!-- Mapping the new styles to the default GtkSourceView styles. -->
+    <style id="ecpg-keyword" name="ECPG Keyword" map-to="def:keyword"/>
+    <style id="ecpg-operator" name="ECPG Operator" map-to="def:operator"/>
+    <style id="ecpg-type" name="ECPG Data Type" map-to="def:type"/>
+  </styles>
+
+  <definitions>
+
+    <!-- Specific additional contexts for ECPG -->
+    <context id="ecpg-keywords" style-ref="ecpg-keyword">
+      <keyword>EXEC</keyword>
+      <keyword>SQL</keyword>
+      <keyword>CONNECT</keyword>
+      <keyword>SELECT</keyword>
+      <keyword>UPDATE</keyword>
+      <keyword>DELETE</keyword>
+      <keyword>INSERT</keyword>
+      <keyword>VALUES</keyword>
+      <keyword>DECLARE</keyword>
+      <keyword>ORDER</keyword>
+      <keyword>BY</keyword>
+      <keyword>SECTION</keyword>
+      <keyword>BEGIN</keyword>
+      <keyword>END</keyword>
+      <keyword>INTO</keyword>
+      <keyword>CURSOR</keyword>
+      <keyword>ALLOCATE</keyword>
+      <keyword>DEALLOCATE</keyword>
+      <keyword>GET</keyword>
+      <keyword>DESCRIPTOR</keyword>
+      <keyword>DESCRIBE</keyword>
+      <keyword>CARDINALITY</keyword>
+      <keyword>DATE_TIME_INTERVAl_CODE</keyword>
+      <keyword>INDICATOR</keyword>
+      <keyword>KEY_MEMBER</keyword>
+      <keyword>LENGTH</keyword>
+      <keyword>NAME</keyword>
+      <keyword>NULLABLE</keyword>
+      <keyword>OCTET_LENGTH</keyword>
+      <keyword>PRECISION</keyword>
+      <keyword>RETURNED_LENGTH</keyword>
+      <keyword>RETURNED_OCTET_LENGTH</keyword>
+      <keyword>DATA</keyword>
+      <keyword>VALUE</keyword>
+      <keyword>SCALE</keyword>
+      <keyword>TYPE</keyword>
+      <keyword>OPEN</keyword>
+      <keyword>PREPARE</keyword>
+      <keyword>SET</keyword>
+      <keyword>AUTOCOMMIT</keyword>
+      <keyword>CONNECTION</keyword>
+      <keyword>WHENEVER</keyword>
+      <keyword>CLOSE</keyword>
+      <keyword>FETCH</keyword>
+      <keyword>FOR</keyword>
+      <keyword>WHERE</keyword>
+      <keyword>FROM</keyword>
+      <keyword>THEN</keyword>
+      <keyword>CASE</keyword>
+      <keyword>WHEN</keyword>
+      <keyword>NOTHING</keyword>
+      <keyword>DO</keyword>
+      <keyword>TRANSACTION</keyword>
+      <keyword>COMMIT</keyword>
+      <keyword>ROLLBACK</keyword>
+      <keyword>START</keyword>
+      <keyword>FREE</keyword>
+      <keyword>BREAK</keyword>
+      <keyword>STOP</keyword>
+      <keyword>CALL</keyword>
+      <keyword>CONTINUE</keyword>
+      <keyword>SQLPRINT</keyword>
+      <keyword>SQLWARNING</keyword>
+      <keyword>SQLERROR</keyword>
+      <keyword>GOTO</keyword>
+      <keyword>GO TO</keyword>
+      <keyword>FOUND</keyword>
+      <keyword>USING</keyword>
+    </context>
+
+    <context id="ecpg-operators" style-ref="ecpg-operator">
+      <keyword>IN</keyword>
+      <keyword>AND</keyword>
+      <keyword>OR</keyword>
+      <keyword>JOIN</keyword>
+      <keyword>INNER</keyword>
+      <keyword>LEFT</keyword>
+      <keyword>OUTER</keyword>
+      <keyword>ANY</keyword>
+      <keyword>ARRAY</keyword>
+      <keyword>BETWEEN</keyword>
+      <keyword>NOT</keyword>
+    </context>
+
+    <context id="ecpg-types" style-ref="ecpg-type">
+      <keyword>VARCHAR</keyword>
+      <keyword>date</keyword>
+      <keyword>timestamp</keyword>
+      <keyword>interval</keyword>
+      <keyword>decimal</keyword>
+      <keyword>numeric</keyword>
+      <keyword>bytea</keyword>
+    </context>
+
+    <!-- Main context of ECPG -->
+    <context id="pgc" class="no-spell-check">
+      <include>
+        <!-- 1. Includes ECPG syntax extensions. -->
+        <context ref="ecpg-keywords"/>
+        <context ref="ecpg-operators"/>
+        <context ref="ecpg-types"/>
+
+        <!-- 2. It automatically imports everything that exists in the official c.lang database. -->
+        <context ref="c:c"/>
+      </include>
+    </context>
+
+  </definitions>
+</language>
+
