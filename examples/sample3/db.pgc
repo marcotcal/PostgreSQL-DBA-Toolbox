@@ -46,7 +46,7 @@ int load_employees(EmployeeRecord **list_out) {
 
         list[count].id = db_id;
         strncpy(list[count].employee_name, db_name, 100);
-        list[count].intervener_name[100] = '\0';
+        list[count].employee_name[100] = '\0';
         count++;
     }
 
