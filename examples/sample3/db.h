@@ -4,7 +4,7 @@
 typedef struct {
     int id;
     char employee_name[101];
-} IntervenerRecord;
+} EmployeeRecord;
 
 int load_employees(EmployeeRecord **lista_out);
 
