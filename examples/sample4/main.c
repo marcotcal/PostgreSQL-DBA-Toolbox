@@ -2,10 +2,10 @@
 #include "db.h"
 
 // --- GObject definition with properties (do the XML automatic binding) ---
-#define INTERVENER_TYPE_ITEM (intervener_item_get_type())
-G_DECLARE_FINAL_TYPE(IntervenerItem, intervener_item, INTERVENER, ITEM, GObject)
+#define INTERVENER_TYPE_ITEM (employee_item_get_type())
+G_DECLARE_FINAL_TYPE(EmployeeItem, employee_item, INTERVENER, ITEM, GObject)
 
-struct _IntervenerItem {
+struct _EmployeeItem {
     GObject parent_instance;
     int id;
     char *name;
@@ -14,33 +14,33 @@ struct _IntervenerItem {
 enum { PROP_0, PROP_ID, PROP_NAME, N_PROPS };
 static GParamSpec *obj_properties[N_PROPS] = { NULL, };
 
-G_DEFINE_TYPE(IntervenerItem, intervener_item, G_TYPE_OBJECT)
+G_DEFINE_TYPE(EmployeeItem, employee_item, G_TYPE_OBJECT)
 
-static void intervener_item_get_property(GObject *obj, guint prop_id, GValue *val, GParamSpec *pspec) {
-    IntervenerItem *self = INTERVENER_ITEM(obj);
+static void employee_item_get_property(GObject *obj, guint prop_id, GValue *val, GParamSpec *pspec) {
+    EmployeeItem *self = INTERVENER_ITEM(obj);
     if (prop_id == PROP_ID) g_value_set_int(val, self->id);
     else if (prop_id == PROP_NAME) g_value_set_string(val, self->name);
 }
 
-static void intervener_item_finalize(GObject *obj) {
+static void employee_item_finalize(GObject *obj) {
     g_free(INTERVENER_ITEM(obj)->name);
-    G_OBJECT_CLASS(intervener_item_parent_class)->finalize(obj);
+    G_OBJECT_CLASS(employee_item_parent_class)->finalize(obj);
 }
 
-static void intervener_item_class_init(IntervenerItemClass *klass) {
+static void employee_item_class_init(EmployeeItemClass *klass) {
     GObjectClass *oclass = G_OBJECT_CLASS(klass);
-    oclass->get_property = intervener_item_get_property;
-    oclass->finalize = intervener_item_finalize;
+    oclass->get_property = employee_item_get_property;
+    oclass->finalize = employee_item_finalize;
 
     obj_properties[PROP_ID] = g_param_spec_int("id", "ID", "ID", 0, G_MAXINT, 0, G_PARAM_READABLE);
     obj_properties[PROP_NAME] = g_param_spec_string("name", "Name", "Name", NULL, G_PARAM_READABLE);
     g_object_class_install_properties(oclass, N_PROPS, obj_properties);
 }
 
-static void intervener_item_init(IntervenerItem *self) {}
+static void employee_item_init(EmployeeItem *self) {}
 
-static IntervenerItem *intervener_item_new(int id, const char *name) {
-    IntervenerItem *item = g_object_new(INTERVENER_TYPE_ITEM, NULL);
+static EmployeeItem *employee_item_new(int id, const char *name) {
+    EmployeeItem *item = g_object_new(INTERVENER_TYPE_ITEM, NULL);
     item->id = id;
     item->name = g_strdup(name);
     return item;
@@ -58,11 +58,11 @@ static void activate(GtkApplication *app, gpointer user_data) {
 
     // 3. Fill in the template via ECPG
     GListStore *store = g_list_store_new(INTERVENER_TYPE_ITEM);
-    IntervenerRecord *registos = NULL;
-    int total = load_interveners(&registos);
+    EmployeeRecord *registos = NULL;
+    int total = load_employees(&registos);
 
     for (int i = 0; i < total; i++) {
-        IntervenerItem *item = intervener_item_new(registos[i].id, registos[i].intervener_name);
+        EmployeeItem *item = employee_item_new(registos[i].id, registos[i].employee_name);
         g_list_store_append(store, item);
         g_object_unref(item);
     }
