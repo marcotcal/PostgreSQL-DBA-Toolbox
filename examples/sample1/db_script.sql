@@ -10,9 +10,19 @@ CREATE TABLE interveners.employee (
 );
 
 INSERT INTO interveners.employee (employee_name) VALUES 
-('Sarah Jenkins'), 
-('David Miller'), 
-('Emily Carter');
+  ('Sarah Jenkins'), 
+  ('David Miller'), 
+  ('Emily Carter'),
+  ('John Doe'),
+  ('Jane Smith'),
+  ('Michael Johnson'),
+  ('Emily Davis'),
+  ('David Brown'),
+  ('Sarah Miller'),
+  ('James Wilson'),
+  ('Jessica Taylor'),
+  ('Robert Anderson'),
+  ('Laura Thomas');
 
 CREATE USER myuser PASSWORD 'mypaswd';
 
