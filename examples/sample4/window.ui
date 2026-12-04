@@ -2,7 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <object class="GtkApplicationWindow" id="main_window">
-    <property name="title">Intervenrs List</property>
+    <property name="title">Employees List</property>
     <property name="default-width">450</property>
     <property name="default-height">350</property>
     <child>
@@ -23,7 +23,7 @@
       <object class="GtkLabel">
         <property name="xalign">0</property>
         <binding name="label">
-          <lookup name="id" type="IntervenerItem">
+          <lookup name="id" type="EmployeeItem">
             <lookup name="item">GtkListItem</lookup>
           </lookup>
         </binding>
@@ -38,7 +38,7 @@
             </child>
             <child>
               <object class="GtkColumnViewColumn">
-                <property name="title">Intervener Name</property>
+                <property name="title">Employee Name</property>
                 <property name="expand">True</property>
                 <property name="factory">
                   <object class="GtkBuilderListItemFactory">
@@ -50,7 +50,7 @@
       <object class="GtkLabel">
         <property name="xalign">0</property>
         <binding name="label">
-          <lookup name="name" type="IntervenerItem">
+          <lookup name="name" type="EmployeeItem">
             <lookup name="item">GtkListItem</lookup>
           </lookup>
         </binding>
