@@ -1,0 +1,59 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "db.h"
+
+EXEC SQL INCLUDE sqlca;
+
+int load_interveners(IntervenerRecord **list_out) {
+    EXEC SQL BEGIN DECLARE SECTION;
+        int db_id;
+        char db_name[101];
+        const char *conn_str = "tcp:postgresql://localhost:5432/book";
+        const char *user = "myuser";
+        const char *pass = "mypasswd";
+    EXEC SQL END DECLARE SECTION;
+
+    // Connect to database 
+    EXEC SQL CONNECT TO :conn_str USER :user USING :pass;
+    if (sqlca.sqlcode < 0) {
+        fprintf(stderr, "Connection error: %s\n", sqlca.sqlerrm.sqlerrmc);
+        return -1;
+    }
+
+    // Declare cursor to read records 
+    EXEC SQL DECLARE cur_interveners CURSOR FOR
+        SELECT id, intervener_name FROM interveners ORDER BY id ASC;
+
+    EXEC SQL OPEN cur_interveners;
+
+    int count = 0;
+    int capacity = 10;
+    IntervenerRecord *list = malloc(sizeof(IntervenerRecord) * capacity);
+
+    while (1) {
+        EXEC SQL FETCH NEXT FROM cur_interveners INTO :db_id, :db_name;
+        
+        // End of records (SQLCODE 100) or error
+        if (sqlca.sqlcode != 0) {
+            break;
+        }
+
+        if (count >= capacity) {
+            capacity *= 2;
+            list = realloc(list, sizeof(IntervenerRecord) * capacity);
+        }
+
+        list[count].id = db_id;
+        strncpy(list[count].intervener_name, db_name, 100);
+        list[count].intervener_name[100] = '\0';
+        count++;
+    }
+
+    EXEC SQL CLOSE cur_interveners;
+    EXEC SQL DISCONNECT;
+
+    *list_out = list;
+    return count;
+}
+
