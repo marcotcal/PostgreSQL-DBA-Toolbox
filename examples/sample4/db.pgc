@@ -23,7 +23,7 @@ int load_employees(EmployeeRecord **list_out) {
 
     // Declare cursor to read records 
     EXEC SQL DECLARE cur_employees CURSOR FOR
-        SELECT id, employee_name FROM employees ORDER BY id ASC;
+        SELECT id, employee_name FROM interveners.employee ORDER BY id ASC;
 
     EXEC SQL OPEN cur_employees;
 
@@ -54,6 +54,6 @@ int load_employees(EmployeeRecord **list_out) {
     EXEC SQL DISCONNECT;
 
     *list_out = list;
-    eturn count;
-
+    return count;
+}
 
