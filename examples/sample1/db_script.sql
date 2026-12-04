@@ -24,5 +24,5 @@ INSERT INTO interveners.employee (employee_name) VALUES
   ('Robert Anderson'),
   ('Laura Thomas');
 
-CREATE USER myuser PASSWORD 'mypaswd';
+CREATE USER myuser PASSWORD 'mypasswd';
 
