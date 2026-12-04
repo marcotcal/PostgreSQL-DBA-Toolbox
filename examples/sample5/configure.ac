@@ -1,5 +1,5 @@
 AC_PREREQ([2.69])
-AC_INIT([sample3], [1.0], [your_email@your_domain.com])
+AC_INIT([sample5], [1.0], [your_email@your_domain.com])
 AM_INIT_AUTOMAKE([foreign subdir-objects])
 
 # Verify C compiller

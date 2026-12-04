@@ -2,15 +2,15 @@
 SUFFIXES = .pgc .c
 
 # 2. Executable name
-bin_PROGRAMS = sample3
+bin_PROGRAMS = sample5
 
 # 3. Maping original fonts
-sample3_SOURCES = \
-    src/sample3.pgc
+sample5_SOURCES = \
+    src/sample5.pgc
 
-sample3_CPPFLAGS = $(PG_INCLUDES)
-sample3_LDFLAGS  = $(PG_LDFLAGS)
-sample3_LDADD    = -lecpg
+sample5_CPPFLAGS = $(PG_INCLUDES)
+sample5_LDFLAGS  = $(PG_LDFLAGS)
+sample5_LDADD    = -lecpg
 
 # 4. Integigent sulfix rules for the subdirectories
 # O @mkdir -p $(@D) make sure that directory  build/src/ will be created before ecpg runs
@@ -19,5 +19,5 @@ sample3_LDADD    = -lecpg
 	$(ECPG) $(PG_INCLUDES) -o $@ $<
 
 # 5. Automatic cleaning
-CLEANFILES = $(filter %.c, $(sample3_SOURCES:.pgc=.c))
+CLEANFILES = $(filter %.c, $(sample5_SOURCES:.pgc=.c))
 
