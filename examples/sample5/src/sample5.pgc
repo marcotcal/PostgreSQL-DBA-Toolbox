@@ -35,7 +35,7 @@ int main() {
         SELECT 
             id, 
             employee_name
-        FROM employees.employee;
+        FROM interveners.employee;
 
     // 3. Open cursor
     EXEC SQL 
