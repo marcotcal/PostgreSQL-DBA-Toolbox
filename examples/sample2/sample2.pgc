@@ -28,7 +28,6 @@ int main() {
            sqlca.sqlcode);
         exit(1);
     } else {
-
         EXEC SQL
             SET application_name TO :app_name;
     }

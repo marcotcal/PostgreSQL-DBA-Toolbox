@@ -22,7 +22,6 @@ int load_employees(EmployeeRecord **list_out) {
         fprintf(stderr, "Connection error: %s\n", sqlca.sqlerrm.sqlerrmc);
         return -1;
     }  else {
-
         EXEC SQL
             SET application_name TO :app_name;
     }
