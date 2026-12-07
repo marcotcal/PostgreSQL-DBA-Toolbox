@@ -26,10 +26,10 @@ int main() {
            "Error connecting to database: %ld\n", 
            sqlca.sqlcode);
         exit(1);
-    }  else {
-        EXEC SQL
-            SET application_name TO :app_name;
     }
+
+    EXEC SQL
+        SET application_name TO :app_name;
 
     printf("Connection via ECPG Ok!\n\n");
 

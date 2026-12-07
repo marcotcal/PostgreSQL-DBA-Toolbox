@@ -21,11 +21,11 @@ int load_employees(EmployeeRecord **list_out) {
     if (sqlca.sqlcode < 0) {
         fprintf(stderr, "Connection error: %s\n", sqlca.sqlerrm.sqlerrmc);
         return -1;
-    }  else {
-        EXEC SQL
-            SET application_name TO :app_name;
-    }
+    }  else 
 
+    EXEC SQL
+       SET application_name TO :app_name;
+    
     // Declare cursor to read records 
     EXEC SQL DECLARE cur_employees CURSOR FOR
         SELECT id, employee_name FROM interveners.employee ORDER BY id ASC;
