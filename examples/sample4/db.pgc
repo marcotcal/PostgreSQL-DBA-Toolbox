@@ -12,13 +12,18 @@ int load_employees(EmployeeRecord **list_out) {
         const char *conn_str = "tcp:postgresql://localhost:5432/book";
         const char *user = "myuser";
         const char *pass = "mypasswd";
+        const char *app_name = "sample4";
     EXEC SQL END DECLARE SECTION;
 
     // Connect to database 
     EXEC SQL CONNECT TO :conn_str USER :user USING :pass;
+
     if (sqlca.sqlcode < 0) {
         fprintf(stderr, "Connection error: %s\n", sqlca.sqlerrm.sqlerrmc);
         return -1;
+    }  else {
+        EXEC SQL
+            SET application_name TO :app_name;
     }
 
     // Declare cursor to read records 

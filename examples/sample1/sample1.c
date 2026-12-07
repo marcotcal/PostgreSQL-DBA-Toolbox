@@ -10,7 +10,8 @@ int main() {
       "port=5432 "
       "dbname=book "
       "user=myuser "
-      "password=mypasswd";
+      "password=mypasswd "
+      "application_name=sample1";
 
     // 2. Establish connection
     PGconn *conn = PQconnectdb(conninfo);

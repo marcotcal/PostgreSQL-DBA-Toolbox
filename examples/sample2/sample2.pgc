@@ -1,3 +1,4 @@
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -9,6 +10,7 @@ EXEC SQL
         const char *target_db = "book@localhost:5432";
         const char *user = "myuser";
         const char *passwd = "mypasswd";
+        const char *app_name = "sample2";
 EXEC SQL
     END DECLARE SECTION;
 
@@ -25,6 +27,10 @@ int main() {
            "Error connecting to database: %ld\n", 
            sqlca.sqlcode);
         exit(1);
+    } else {
+
+        EXEC SQL
+            SET application_name TO :app_name;
     }
 
     printf("Connection via ECPG Ok!\n\n");
