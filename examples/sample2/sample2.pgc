@@ -69,7 +69,7 @@ int main() {
         }
 
         printf("ID: %d | Name: %s \n", 
-            emp_id, emp_name);
+            emp_id, emp_name.len, emp_name.arr);
     }
 
     // 5. Close cursor and connection
