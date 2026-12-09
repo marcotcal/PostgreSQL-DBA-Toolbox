@@ -68,7 +68,7 @@ int main() {
             break;
         }
 
-        printf("ID: %d | Name: %s \n", 
+        printf("ID: %d | Name: %.*s \n", 
             emp_id, emp_name.len, emp_name.arr);
     }
 
