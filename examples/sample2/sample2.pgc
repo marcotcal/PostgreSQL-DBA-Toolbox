@@ -6,7 +6,7 @@
 EXEC SQL
     BEGIN DECLARE SECTION;
         int emp_id;
-        char emp_name[100];
+        VARCHAR emp_name[100];
         const char *target_db = "book@localhost:5432";
         const char *user = "myuser";
         const char *passwd = "mypasswd";
